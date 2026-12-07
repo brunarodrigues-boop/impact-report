@@ -627,6 +627,14 @@
     .sec-note { margin-left: 0; width: 100%; padding-bottom: 0; }
     .tile-value { font-size: 32px; }
   }
+
+  .sec-toggle{cursor:pointer;user-select:none}
+  .sec-toggle:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .sec-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+  .sec-chev{display:inline-block;margin-left:auto;margin-right:10px;font-size:15px;color:var(--ink-3);transition:transform .15s}
+  .sec-toggle[aria-expanded="true"] .sec-chev{transform:rotate(90deg)}
+  .sec-toggle-hint{font-size:12px;color:var(--ink-3);margin:6px 0 0}
+  @media print{.sec-body{display:block!important}.sec-chev{display:none}}
 </style>
 <div class="wrap">
 
@@ -806,7 +814,7 @@
 
   <nav class="toc" aria-label="Contents">
     <h2>The full case, section by section</h2>
-    <p class="toc-sub">Each row above opens its own detail &mdash; use <b>More detail</b>. The sections below carry the full evidence, the limits and the plan.</p>
+    <p class="toc-sub">Each row above opens its own detail &mdash; use <b>More detail</b>. Sections 01&ndash;06 are closed to keep the page short: click a title, or a line here, to open it. Section 07 stays open.</p>
     <ol>
       <li><a href="#evidence"><span class="t-num">01</span><span class="t-title">Students unblocked, by type</span><span class="t-desc">The intervention log and test-outs, type by type, with turnaround.</span></a></li>
       <li><a href="#tickets"><span class="t-num">02</span><span class="t-title">Tickets</span><span class="t-desc">What I closed, what the board shows, and the tool the team works from.</span></a></li>
@@ -819,14 +827,15 @@
   </nav>
 
   <section id="evidence">
-    <div class="sec-head">
+    <div class="sec-head sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-evidence">
       <div class="sec-title-row">
         <span class="sec-num">01</span>
         <h2>Students unblocked, by type</h2>
-        <span class="sec-note">read 7 Dec 2026</span>
+        <span class="sec-chev" aria-hidden="true">&#9656;</span><span class="sec-note">read 7 Dec 2026</span>
       </div>
       <div class="sec-rule"></div>
     </div>
+    <div class="sec-body" id="body-evidence" hidden>
     <div class="prose" style="margin-top:26px">
       <p><strong>A row is a touch, not a student.</strong> One student can carry several requests, so every figure below gives both: the requests, and the distinct students they were for. "Completed" means the fix was delivered; whether it worked is section 05.</p>
     </div>
@@ -871,17 +880,20 @@
       <p><strong>My own entries.</strong> I am one of 19 DRIs filing: 255 entries for <strong>100 students</strong>, 237 completed, most of them at Alpha Miami (207). 108 are custom plans for 68 students; 47 app changes for 38.</p>
     </div>
     <div class="src"><b>Source</b><span>Alpha Academic Dashboard, <code>intervention_requests</code> (3,793 rows; campus_dri section, archived excluded) and <code>test_out_requests</code> (498 rows), read 7 Dec 2026 &middot; the log ran 4 Sep – 24 Nov 2026, when the Interventions tab was retired &middot; turnaround = completed_at − created_at.</span></div>
+  
+    </div>
   </section>
 
   <section id="tickets">
-    <div class="sec-head">
+    <div class="sec-head sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-tickets">
       <div class="sec-title-row">
         <span class="sec-num">02</span>
         <h2>Tickets</h2>
-        <span class="sec-note">843 closed by my team &middot; 196 by me</span>
+        <span class="sec-chev" aria-hidden="true">&#9656;</span><span class="sec-note">843 closed by my team &middot; 196 by me</span>
       </div>
       <div class="sec-rule"></div>
     </div>
+    <div class="sec-body" id="body-tickets" hidden>
     <div class="table-block" style="margin:16px 0 18px">
       <div class="table-scroll">
         <table>
@@ -941,17 +953,20 @@
       <p><strong>Read it as three weeks, not five months.</strong> 97% of the board's tickets were opened in November or December, when the board became the route for this work.</p>
     </div>
     <div class="src"><b>Source</b><span>Rosie (Problem Investigations board), full pull of 3 Dec 2026 22:08 via the ticket board by person; its week of 23&ndash;29 Nov matches Weekly Ticket Insights exactly (393 opened, 541 closed) &middot; times are calendar days from the opened date to the completed date &middot; "closed" = completedAt set, completedBy me &middot; Rosie and unnamed board closes are not counted as human closes.</span></div>
+  
+    </div>
   </section>
 
   <section id="appissues">
-    <div class="sec-head">
+    <div class="sec-head sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-appissues">
       <div class="sec-title-row">
         <span class="sec-num">03</span>
         <h2>Surfacing app issues</h2>
-        <span class="sec-note">from tickets, guide and student issues, and the data</span>
+        <span class="sec-chev" aria-hidden="true">&#9656;</span><span class="sec-note">from tickets, guide and student issues, and the data</span>
       </div>
       <div class="sec-rule"></div>
     </div>
+    <div class="sec-body" id="body-appissues" hidden>
     <div class="prose" style="margin-top:26px">
       <p><strong>A ticket fixes one student; the cause is usually in an app.</strong> So I turn what the team sees &mdash; tickets, guide and student issues &mdash; and the TimeBack data behind them into a ranked list of app and platform problems, each with its evidence, the students it affects, the fix and the team that owns it.</p>
     </div>
@@ -975,17 +990,20 @@
       <p><strong>From one campus's complaint to a system cause.</strong> The same approach sized the Freckle outage at Austin MS (30 of 71 students lost Language days) and showed that at Alpha New York 127 of 313 near-miss test fails were one question short.</p>
     </div>
     <div class="src"><b>Source</b><span>Weekly Ticket Insights, 30 Nov 2026 (board read 30 Nov, 5:23 CT) &middot; Superbuilder tickets: the 331 routed to the Superbuilders on the 3 Dec board, each read from its title as a subject- or grade-wide defect or a one-student action &middot; K-8 Math apps &ndash; issues by app, 7 Dec 2026: Alpha schools only, K-8, TimeBack 1 Jun &ndash; 7 Dec 2026 (Math tests to 4 Dec) &middot; students-affected counts overlap across issues.</span></div>
+  
+    </div>
   </section>
 
   <section id="built">
-    <div class="sec-head">
+    <div class="sec-head sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-built">
       <div class="sec-title-row">
         <span class="sec-num">04</span>
         <h2>What I built</h2>
-        <span class="sec-note">the instruments the function runs on</span>
+        <span class="sec-chev" aria-hidden="true">&#9656;</span><span class="sec-note">the instruments the function runs on</span>
       </div>
       <div class="sec-rule"></div>
     </div>
+    <div class="sec-body" id="body-built" hidden>
     <div class="prose" style="margin-top:26px">
       <p><strong>TimeBack dashboard</strong>, built with Mark Katigbak: every campus's students, tests, XP, doom loops and Grade Climb, the public-school views and automated reports, the Slack bot and read-only API keys.</p>
       <p><strong>Learning Analyst onboarding</strong>: the 17-step track for Campus DRIs / Learning Analysts &mdash; every tool, the ticket workflow, Learning Pulse, MAP, escalation &mdash; with quizzes, annotated screenshots and test accounts.</p>
@@ -996,33 +1014,39 @@
       <p><strong>Analyses on request</strong> in the last week alone: the Freckle Language outage at Austin MS (30 of 71 students lost 1–6 school days, with proposed adjusted goals for all 71); repeat test failure at Alpha New York (19 middle-schoolers, each case read as doom loop or habits); and the public-school MAP averages.</p>
     </div>
     
+  
+    </div>
   </section>
 
   <section id="limits">
-    <div class="sec-head">
+    <div class="sec-head sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-limits">
       <div class="sec-title-row">
         <span class="sec-num">05</span>
         <h2>What this evidence does not support</h2>
-        <span class="sec-note">stated before anyone has to ask</span>
+        <span class="sec-chev" aria-hidden="true">&#9656;</span><span class="sec-note">stated before anyone has to ask</span>
       </div>
       <div class="sec-rule"></div>
     </div>
+    <div class="sec-body" id="body-limits" hidden>
     <div class="limits">
       <div class="limit-item"><h3>That a completed request unblocked a student</h3><p>"Completed" means the plan, change or approval was delivered. Nothing yet checks whether the student's learning-risk category cleared afterwards.</p></div>
       <div class="limit-item"><h3>That the integrity screen caused the fall in cheating</h3><p>The fall came in the same weeks cases were reported to guides daily, and nothing separates the screen from other changes in those weeks. It is an association.</p></div>
       <div class="limit-item"><h3>DRI hours beyond hands-on work</h3><p>The 212 hours are what DRIs logged against their own hands-on work. Time spent on requests someone else delivered is not recorded, by design, so the true cost of the role is higher.</p></div>
     </div>
+  
+    </div>
   </section>
 
   <section id="achieved">
-    <div class="sec-head">
+    <div class="sec-head sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-achieved">
       <div class="sec-title-row">
         <span class="sec-num">06</span>
         <h2>What was achieved</h2>
-        <span class="sec-note">1 Jul – 7 Dec 2026, in order</span>
+        <span class="sec-chev" aria-hidden="true">&#9656;</span><span class="sec-note">1 Jul – 7 Dec 2026, in order</span>
       </div>
       <div class="sec-rule"></div>
     </div>
+    <div class="sec-body" id="body-achieved" hidden>
     <div class="table-block" style="margin:16px 0 18px">
       <div class="table-scroll">
         <table>
@@ -1049,6 +1073,8 @@
         </table>
       </div>
     </div>
+  
+    </div>
   </section>
 
   <section id="why">
@@ -1060,6 +1086,7 @@
       </div>
       <div class="sec-rule"></div>
     </div>
+    <div class="sec-body" id="body-why">
     <ol class="asks">
       <li><h3>I run a team that delivers, and I carry the work too</h3><p>My team closed 843 tickets in 20 days. I closed 196 of them &mdash; the most of anyone &mdash; and filed 255 log entries for 100 students of my own while running it. Every Learning Analyst is ranked on the leaderboard and gets feedback from me, so the team improves rather than just reports.</p></li>
       <li><h3>I build the instruments</h3><p>The ticket board by person, the integrity screen and the MAP deep dive are mine; the intervention data source is mine to own; the TimeBack dashboard I build with Mark Katigbak. The function can be measured because I made it measurable.</p></li>
@@ -1068,6 +1095,8 @@
       <li><h3>I find the system failure behind the student</h3><p>127 one-question-short fails, a Math gate firing with no practice, an app that stopped sending XP: each was a student-level complaint that turned out to be a platform rule.</p></li>
       <li><h3>I make the role teachable</h3><p>A playbook, a 17-step onboarding track and a name that says what the job is, so the function grows past me.</p></li>
     </ol>
+  
+    </div>
   </section>
 
 </div>
@@ -1087,4 +1116,15 @@
 }());
 </script>
 
+<script>
+(function(){
+  function setOpen(head,open){var b=document.getElementById(head.getAttribute('aria-controls'));if(!b)return;b.hidden=!open;head.setAttribute('aria-expanded',open?'true':'false');}
+  document.addEventListener('click',function(ev){
+    var h=ev.target.closest('.sec-toggle'); if(h){setOpen(h,h.getAttribute('aria-expanded')!=='true');return;}
+    var a=ev.target.closest('a[href^="#"]'); if(a){var sec=document.getElementById(a.getAttribute('href').slice(1)); var hh=sec&&sec.querySelector('.sec-toggle'); if(hh) setOpen(hh,true);}
+  });
+  document.addEventListener('keydown',function(ev){var h=ev.target.closest&&ev.target.closest('.sec-toggle'); if(h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();setOpen(h,h.getAttribute('aria-expanded')!=='true');}});
+  if(location.hash){var sec=document.getElementById(location.hash.slice(1));var hh=sec&&sec.querySelector('.sec-toggle');if(hh)setOpen(hh,true);}
+}());
+</script>
 </html>
