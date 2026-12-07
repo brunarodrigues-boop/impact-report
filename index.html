@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<meta name="color-scheme" content="light">
+<title>Impact Report — Bruna Rodrigues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+
+<style>
+:root{color-scheme:light}
+  :root {
+    --bar:        #1b2d4f;
+    --bar-ink:    #ffffff;
+    --bar-sub:    #aebdd4;
+    --accent:     #1b2d4f;
+    --teal:       #2e7d6b;
+
+    --plane:        #f6f8fa;
+    --surface:      #ffffff;
+    --surface-alt:  #f2f5f9;
+    --surface-sunk: #eef2f7;
+
+    --ink:   #14181f;
+    --ink-2: #48525f;
+    --ink-3: #78828f;
+
+    --rule:        #dde3ea;
+    --rule-strong: #c1cad5;
+
+    --mark:     #fff3a3;
+    --mark-ink: #14181f;
+    --mark-rule:#e4c93c;
+
+    --s1: #2a78d6;
+    --s2: #1baf7a;
+    --s3: #eb6834;
+
+    --good:     #0ca30c;
+    --warning:  #fab219;
+    --critical: #d03b3b;
+
+    --grid:     #e5e9ee;
+    --baseline: #c1cad5;
+
+    --shadow: 0 1px 2px rgba(20,24,31,.05), 0 10px 28px -20px rgba(20,24,31,.3);
+    --measure: 68ch;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bar:        #1e2c46;
+      --bar-ink:    #eef3fa;
+      --bar-sub:    #93a6c2;
+      --accent:     #8fb3e8;
+      --teal:       #4fb89f;
+
+      --plane:        #0c0e12;
+      --surface:      #171b21;
+      --surface-alt:  #1c2129;
+      --surface-sunk: #12161b;
+
+      --ink:   #eef1f5;
+      --ink-2: #b0b9c4;
+      --ink-3: #848d99;
+
+      --rule:        #272d36;
+      --rule-strong: #39414c;
+
+      --mark:     rgba(250,178,25,.20);
+      --mark-ink: #f4e3b8;
+      --mark-rule:rgba(250,178,25,.55);
+
+      --s1: #3987e5;
+      --s2: #199e70;
+      --s3: #d95926;
+
+      --good:     #0ca30c;
+      --warning:  #fab219;
+      --critical: #e66767;
+
+      --grid:     #22272f;
+      --baseline: #39414c;
+
+      --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 28px -20px rgba(0,0,0,.9);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bar:        #1e2c46;
+    --bar-ink:    #eef3fa;
+    --bar-sub:    #93a6c2;
+    --accent:     #8fb3e8;
+    --teal:       #4fb89f;
+
+    --plane:        #0c0e12;
+    --surface:      #171b21;
+    --surface-alt:  #1c2129;
+    --surface-sunk: #12161b;
+
+    --ink:   #eef1f5;
+    --ink-2: #b0b9c4;
+    --ink-3: #848d99;
+
+    --rule:        #272d36;
+    --rule-strong: #39414c;
+
+    --mark:     rgba(250,178,25,.20);
+    --mark-ink: #f4e3b8;
+    --mark-rule:rgba(250,178,25,.55);
+
+    --s1: #3987e5;
+    --s2: #199e70;
+    --s3: #d95926;
+
+    --good:     #0ca30c;
+    --warning:  #fab219;
+    --critical: #e66767;
+
+    --grid:     #22272f;
+    --baseline: #39414c;
+
+    --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 28px -20px rgba(0,0,0,.9);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--plane);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 0 80px;
+  }
+
+  /* ---------------- masthead ---------------- */
+
+  .masthead { padding-block: 54px 32px; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 16px;
+  }
+  h1 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(32px, 5.6vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -.018em;
+    color: var(--ink);
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .h1-rule {
+    height: 3px;
+    background: var(--teal);
+    width: 100%;
+    margin: 18px 0 24px;
+  }
+  .standfirst {
+    font-size: 15px;
+    line-height: 1.58;
+    color: var(--ink-2);
+    max-width: none;
+    margin: 0 0 18px;
+  }
+  .standfirst strong { color: var(--ink); font-weight: 600; }
+  .lede {
+    font-size: clamp(18px, 2.3vw, 21px);
+    line-height: 1.45;
+    color: var(--accent);
+    max-width: none;
+    margin: 0 0 20px;
+    text-wrap: pretty;
+  }
+  .lede strong { font-weight: 700; }
+
+  .masthead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 30px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .masthead-meta b { color: var(--ink-2); font-weight: 500; }
+
+  /* ---------------- section headers (roadmap style) ---------------- */
+
+  section { margin-top: 58px; }
+
+  .sec-head { margin-bottom: 24px; }
+  .sec-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .sec-num {
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 3.4vw, 30px);
+    color: var(--accent);
+    letter-spacing: -.01em;
+    flex: none;
+  }
+  h2 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(22px, 3.4vw, 30px);
+    letter-spacing: -.015em;
+    line-height: 1.15;
+    color: var(--accent);
+    margin: 0;
+    text-wrap: balance;
+  }
+  .sec-note {
+    margin-left: auto;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    align-self: flex-end;
+    padding-bottom: 4px;
+  }
+  .sec-rule {
+    height: 2px;
+    background: var(--teal);
+    margin-top: 10px;
+  }
+
+  .purpose{margin:26px 0 34px;border:1px solid var(--rule-strong);border-left:4px solid var(--accent);
+    background:var(--surface-alt);padding:18px 22px}
+  .purpose h2{font-family:"Source Sans 3",system-ui,sans-serif;font-size:13px;font-weight:700;
+    letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 9px}
+  .purpose p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+  .purpose p:last-child{margin-bottom:0}
+  .purpose strong{color:var(--ink);font-weight:600}
+
+  /* ---------------- headline + index ---------------- */
+  .verdict{margin-top:30px;border:1px solid var(--rule-strong);border-left:4px solid var(--teal);
+    background:var(--surface);box-shadow:var(--shadow);padding:20px 24px}
+  .verdict h2{font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  .verdict ul{margin:0;padding:0;list-style:none}
+  .verdict li{position:relative;padding:7px 0 7px 22px;font-size:15.5px;line-height:1.5;
+    color:var(--ink-2);border-bottom:1px solid var(--rule)}
+  .verdict li:last-child{border-bottom:0}
+  .verdict li::before{content:"";position:absolute;left:4px;top:16px;width:6px;height:6px;
+    border-radius:50%;background:var(--teal)}
+  .verdict li strong{color:var(--ink);font-weight:700}
+
+  .g-more{display:flex;width:fit-content;clear:both;align-items:center;gap:6px;
+    margin:14px 0 0;cursor:pointer;
+    background:var(--surface);border:1px solid var(--teal);border-radius:3px;padding:6px 11px;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--teal);font-weight:600;line-height:1;
+    transition:background .12s,color .12s}
+  .g-more::after{content:"+";font-size:13px;font-weight:700;line-height:1}
+  .g-more:hover{background:var(--teal);color:#fff}
+  .g-more:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .g-more[aria-expanded="true"]{background:var(--teal);color:#fff}
+  .g-more[aria-expanded="true"]::after{content:"\2212"}
+  .g-detail > td{padding:0 !important;background:var(--surface-alt) !important;
+    border-bottom:1px solid var(--rule-strong) !important}
+  .g-detail-in{padding:18px 22px 20px;border-left:4px solid var(--teal)}
+  .g-detail-in h4{font-family:"Source Sans 3",system-ui,sans-serif;font-size:13px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  .g-detail-in p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--ink-2);max-width:none}
+  .g-detail-in p:last-child{margin-bottom:0}
+  .g-detail-in strong{color:var(--ink);font-weight:600}
+
+  .toc{margin-top:30px}
+  .toc h2{font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+  .toc .toc-sub{font-size:13.5px;color:var(--ink-3);margin:0 0 14px}
+  .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .toc a{display:block;height:100%;text-decoration:none;border:1px solid var(--rule-strong);
+    background:var(--surface);padding:13px 15px;box-shadow:var(--shadow);transition:border-color .12s}
+  .toc a:hover{border-color:var(--teal)}
+  .toc .t-num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;
+    color:var(--teal);display:block;margin-bottom:5px}
+  .toc .t-title{display:block;font-family:"Source Sans 3",system-ui,sans-serif;font-weight:700;
+    font-size:15px;color:var(--accent);margin-bottom:3px}
+  .toc .t-desc{display:block;font-size:13px;line-height:1.45;color:var(--ink-3)}
+
+  .prose p.pullout {
+    border-left: 3px solid var(--teal);
+    padding: 12px 0 12px 16px;
+    margin: 18px 0;
+    font-size: clamp(17px, 2.2vw, 20px);
+    line-height: 1.4;
+    color: var(--accent);
+    text-wrap: pretty;
+  }
+  .prose p.pullout strong { font-weight: 700; }
+
+  h3 {
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+
+  p { max-width: none; }
+  .prose p { margin: 0 0 14px; color: var(--ink-2); }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+
+  /* the fill-in marker, in the roadmap's own highlight idiom */
+  .fill {
+    background: var(--mark);
+    color: var(--mark-ink);
+    border-bottom: 1.5px solid var(--mark-rule);
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* source line */
+  .src {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dotted var(--rule-strong);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .src b { font-weight: 500; color: var(--ink-2); flex: none; }
+
+
+  /* ---------------- at-a-glance chart ---------------- */
+  .glance{margin-top:30px}
+  .glance .g-hint{display:none;font-size:12.5px;color:var(--ink-3);margin:0 0 10px}
+  .g-scroll{overflow-x:auto;border:1px solid var(--rule-strong);box-shadow:var(--shadow);background:var(--surface)}
+  .g-scroll table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  .g-scroll thead th{background:var(--bar);color:var(--bar-ink);text-align:left;font-weight:700;
+    font-size:12.5px;letter-spacing:.02em;padding:13px 15px;vertical-align:bottom;white-space:normal}
+  .g-scroll thead th small{display:block;font-weight:400;font-size:11px;color:var(--bar-sub);margin-top:3px}
+  .g-scroll td{padding:14px 15px;border-bottom:1px solid var(--rule);vertical-align:top;
+    color:var(--ink-2);line-height:1.5;font-size:13.2px;text-align:left;white-space:normal;
+    overflow-wrap:break-word}
+  @media (max-width:1180px){
+    .g-scroll thead th{font-size:11.4px;padding:10px 11px}
+    .g-scroll td{font-size:12.1px;padding:11px 11px;line-height:1.45}
+    .g-ws{font-size:9.6px;letter-spacing:.06em}
+    .g-pill{font-size:9.6px}
+  }
+  @media (max-width:900px){
+    .g-scroll thead th{font-size:10.6px;padding:8px 8px}
+    .g-scroll td{font-size:11.2px;padding:9px 8px;line-height:1.42}
+  }
+  .g-scroll tbody tr:nth-child(even) td{background:var(--surface-alt)}
+  .g-scroll tbody tr:last-child td{border-bottom:0}
+  .g-scroll col.g1{width:23%} .g-scroll col.g2{width:25%}
+  .g-scroll col.g3{width:28%} .g-scroll col.g4{width:24%}
+  .g-ws{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:6px}
+  .g-scroll td strong{color:var(--ink);font-weight:600}
+  .g-fig{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+  .g-pill{display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;
+    letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:3px;
+    border:1px solid;margin-top:7px;white-space:nowrap}
+  .g-good{color:var(--good);border-color:color-mix(in srgb,var(--good) 42%,transparent);
+    background:color-mix(in srgb,var(--good) 10%,transparent)}
+  .g-warn{color:var(--ink-2);border-color:color-mix(in srgb,var(--warning) 55%,transparent);
+    background:color-mix(in srgb,var(--warning) 13%,transparent)}
+  .g-crit{color:var(--critical);border-color:color-mix(in srgb,var(--critical) 42%,transparent);
+    background:color-mix(in srgb,var(--critical) 10%,transparent)}
+  .g-none{color:var(--ink-3);border-color:var(--rule-strong);background:var(--surface-sunk)}
+
+  /* ---------------- tiles ---------------- */
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(212px, 1fr));
+    gap: 1px;
+    background: var(--rule-strong);
+    border: 1px solid var(--rule-strong);
+  }
+  .tile {
+    background: var(--surface);
+    padding: 20px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .tile-label {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .tile-value {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--accent);
+  }
+  .tile-value .unit { font-size: 21px; font-weight: 600; }
+  .tile-desc { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .tile-denom {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  /* ---------------- tables, roadmap style ---------------- */
+
+  .table-block {
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    padding: 13px 20px 11px;
+    border-bottom: 1px solid var(--rule);
+  }
+  thead th {
+    background: var(--bar);
+    color: var(--bar-ink);
+    font-weight: 700;
+    font-size: 13px;
+    text-align: left;
+    padding: 14px 18px;
+    white-space: nowrap;
+  }
+  thead th.r { text-align: right; }
+  td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-2);
+    vertical-align: top;
+  }
+  td.r { text-align: right; white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: var(--surface-alt); }
+  tbody tr:last-child td { border-bottom: 0; }
+  .phase-cell {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .phase-cell small {
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--ink-3);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    margin-top: 3px;
+  }
+  .focus-cell { font-weight: 600; color: var(--ink); }
+  .focus-cell small {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--ink-3);
+    margin-top: 3px;
+  }
+  .num-strong { font-weight: 700; color: var(--ink); }
+  tfoot td {
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-sunk);
+    border-top: 2px solid var(--bar);
+    border-bottom: 0;
+  }
+
+  ul.deliv { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  ul.deliv li { position: relative; padding-left: 17px; font-size: 13.5px; line-height: 1.45; }
+  ul.deliv li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: .52em;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ---------------- pills ---------------- */
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 2px 8px 2px 6px;
+    border-radius: 2px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+  .pill-good     { color: var(--good);     border-color: color-mix(in srgb, var(--good) 42%, transparent);     background: color-mix(in srgb, var(--good) 10%, transparent); }
+  .pill-warning  { color: var(--ink-2);    border-color: color-mix(in srgb, var(--warning) 58%, transparent);  background: color-mix(in srgb, var(--warning) 14%, transparent); }
+  .pill-warning::before { background: var(--warning); }
+  .pill-critical { color: var(--critical); border-color: color-mix(in srgb, var(--critical) 42%, transparent); background: color-mix(in srgb, var(--critical) 10%, transparent); }
+  .pill-neutral  { color: var(--ink-3);    border-color: var(--rule-strong); background: var(--surface-sunk); }
+
+  /* ---------------- cards ---------------- */
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(276px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    padding: 20px;
+  }
+  .card p { margin: 0; font-size: 13.5px; color: var(--ink-2); max-width: none; }
+  .card p + p { margin-top: 10px; }
+  .card strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------------- ranked bar list ---------------- */
+
+  .barlist { display: flex; flex-direction: column; gap: 13px; }
+  .barrow-top {
+    display: flex; justify-content: space-between; gap: 14px; align-items: baseline;
+    font-size: 13.5px; line-height: 1.35;
+  }
+  .barrow-label { color: var(--ink); }
+  .barrow-val {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; color: var(--ink-3); white-space: nowrap; flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .barrow-val b { color: var(--ink); font-weight: 600; }
+  .bartrack {
+    height: 9px; background: var(--surface-sunk);
+    border: 1px solid var(--rule); border-radius: 2px;
+    margin-top: 6px; overflow: hidden;
+  }
+  .barfill { height: 100%; background: var(--s1); }
+  .barfill.tension { background: var(--s3); }
+  .barrow.muted .barrow-label { color: var(--ink-3); }
+  .barrow.muted .barfill { background: var(--rule-strong); }
+
+  /* ---------------- figures ---------------- */
+
+  figure {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  figure + figure { margin-top: 22px; }
+  .fig-head { padding: 16px 20px 13px; border-bottom: 1px solid var(--rule); }
+  .fig-title { font-weight: 700; font-size: 15px; margin: 0 0 4px; color: var(--ink); }
+  .fig-sub {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; color: var(--ink-3); margin: 0; max-width: none;
+  }
+  .fig-body { padding: 16px 20px 4px; }
+  .chart-scroll { overflow-x: auto; }
+  .chart-scroll svg { display: block; min-width: 520px; width: 100%; height: auto; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 4px 20px 16px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+  .swatch { width: 11px; height: 11px; border-radius: 2px; flex: none; }
+
+  /* ---------------- limits ---------------- */
+
+  .limits { border: 1px solid var(--rule-strong); background: var(--surface-sunk); padding: 2px 22px; }
+  .limit-item { padding: 17px 0; border-bottom: 1px dotted var(--rule-strong); }
+  .limit-item:last-child { border-bottom: 0; }
+  .limit-item p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  .limit-item h3 { font-size: 14.5px; }
+
+  /* ---------------- asks ---------------- */
+
+  ol.asks { margin: 0; padding-left: 0; list-style: none; counter-reset: ask; }
+  ol.asks > li {
+    counter-increment: ask;
+    position: relative;
+    padding: 16px 0 16px 44px;
+    border-bottom: 1px solid var(--rule);
+    max-width: none;
+  }
+  ol.asks > li:last-child { border-bottom: 0; }
+  ol.asks > li::before {
+    content: counter(ask, decimal-leading-zero);
+    position: absolute; left: 0; top: 17px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12.5px; font-weight: 500; color: var(--accent);
+  }
+  ol.asks p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  ol.asks h3 { margin-bottom: 4px; }
+
+  footer {
+    margin-top: 58px; padding-top: 20px;
+    border-top: 3px solid var(--bar);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; color: var(--ink-3); line-height: 1.65;
+  }
+
+  @media (max-width: 640px) {
+    .sec-note { margin-left: 0; width: 100%; padding-bottom: 0; }
+    .tile-value { font-size: 32px; }
+  }
+</style>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Campus DRIs &middot; Alpha School</p>
+    <h1>Impact Report</h1>
+    <div class="h1-rule"></div>
+    <div class="masthead-meta">
+      <span><b>Window</b> 1 Jul – 7 Dec 2026</span>
+      <span><b>Prepared by</b> Bruna Rodrigues, Head of Campus DRIs</span>
+      <span><b>For</b> Bernhard Baernthaler &middot; Guilherme Colombo</span>
+    </div>
+    <div class="purpose">
+      <h2>Why this document exists</h2>
+      <p>
+        I took on this role on <strong>1 July</strong>. This is the case for it: what the Campus DRI
+        function delivered and achieved, what the evidence supports, and what it does <em>not</em> support.
+      </p>
+      <p>
+        A promotion should be decided on evidence, not impression. So every figure here states the
+        number it rests on and the system it was read from, <strong>the misses are stated as
+        misses</strong>, and where something could not be measured I say why instead of filling the gap.
+      </p>
+    </div>
+
+    <p class="standfirst">
+      <strong>In July there was no record of what a Campus DRI did for a student.</strong> Requests
+      for custom plans, placement changes and test-outs had no shared record: nothing counted them,
+      nothing timed them, and nobody could say which students had been helped and which had been missed. The 3-attempt cap on standardized tests existed on
+      paper and was not enforced.
+    </p>
+    <p class="standfirst">
+      <strong>Five months later every request is a row.</strong> Between 4 September, when the intervention log went
+      live, and 24 November, when it was retired and the work moved onto tickets, <strong>19 Campus DRIs across 64 campuses</strong> have filed <strong>2,846
+      requests for 1,185 students</strong>, 91% completed, custom plans in a median of
+      <strong>15 hours</strong>. Add test-outs and the function has acted on <strong>1,508
+      distinct students</strong>. On the Problem Investigations board my team of 20 Campus DRIs / Learning Analysts closed <strong>843
+      tickets in 20 days</strong> &mdash; 98% of every ticket a person closed &mdash; and I closed 196 of them myself, more than anyone else.
+    </p>
+  </header>
+
+  <div class="tiles">
+    <div class="tile">
+      <span class="tile-label">Students acted on</span>
+      <span class="tile-value">1,508</span>
+      <span class="tile-desc">distinct students with a logged intervention or test-out request</span>
+      <span class="tile-denom">2,846 requests + 498 test-outs &middot; 64 campuses &middot; 21 Aug – 3 Dec</span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">Tickets closed by my team</span>
+      <span class="tile-value">843</span>
+      <span class="tile-desc">98% of every ticket a person closed; a student's problem solved in a median of 1 day. 196 of them by me</span>
+      <span class="tile-denom">843 of 862 human closes &middot; 20 people &middot; 56 campuses &middot; 14 Nov – 3 Dec</span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">Custom plan turnaround</span>
+      <span class="tile-value">15<span class="unit">h</span></span>
+      <span class="tile-desc">median time from a guide's request to a delivered custom plan</span>
+      <span class="tile-denom">1,589 of 1,729 completed &middot; 898 students</span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">Test cheating on video</span>
+      <span class="tile-value">24&rarr;9<span class="unit">/day</span></span>
+      <span class="tile-desc">confirmed cases a school day, first week of the daily screen against the third</span>
+      <span class="tile-denom">~1,425 students screened daily &middot; 2–3 Nov vs 17–20 Nov &middot; association only</span>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <h2>If you read nothing else</h2>
+    <ul>
+      <li><strong>The function now has a record, and it is large.</strong> Before 4 September there was no log. From then until it was retired on 24 November: <strong>2,846 requests for 1,185 students</strong>, plus <strong>498 test-out requests for 301 students</strong> (93% approved). <strong>1,508 distinct students</strong> in total, across 64 campuses.</li>
+      <li><strong>Most of the work is custom plans, and they are fast.</strong> 1,729 of the 2,846 requests (61%) are custom plans, for <strong>898 students</strong>, completed in a median of <strong>15 hours</strong>. Every request type has a median turnaround under one day.</li>
+      <li><strong>My team closes the tickets.</strong> When DRI work moved onto the Problem Investigations board, the 20 Campus DRIs / Learning Analysts I manage closed <strong>843 tickets in 20 days</strong> &mdash; 358 student-academic, 165 configuration, 143 platform bugs &mdash; <strong>98% of every ticket a person closed</strong>, across 56 campuses. <strong>A student's problem was solved in a median of 1 day</strong>: 64% of the 358 student-academic tickets within a day, 93% within a week. I closed <strong>196</strong> of them myself, more than anyone else, and built the per-person board the team works from. <strong>Every Learning Analyst is ranked on its leaderboard</strong> by tickets completed, and gets feedback from me on their work so they can improve.</li>
+      <li><strong>I turn tickets into app fixes.</strong> Weekly Ticket Insights reads the live board each Monday and names the system causes; the first edition traced ~55 students with no Language work to one routing rule. <strong>K-8 Math apps: issues by app</strong> turns 1.59M records, tickets and guide and student issues into <strong>54 app issues</strong>, each with its evidence, the students affected, the fix and the team that owns it.</li>
+      <li><strong>I built the instruments the function runs on.</strong>
+        <strong>TimeBack dashboard</strong> &mdash; 635 commits since July, one of its two main builders with Mark Katigbak: every campus's students, tests, XP, doom loops and Grade Climb, PDF reports, the Slack bot and read-only API keys.
+        <strong>Intervention log data source</strong> &mdash; I own it, with the dictionary and the brainlift that say what each intervention type means.
+        <strong>Daily integrity screen</strong> &mdash; ~1,425 Alpha students and 2,204 public-school students, every school day since 2 November.
+        <strong>Learning Analyst onboarding</strong> &mdash; a 17-step track and three playbooks (Learning Analyst, tickets, guide dashboard).
+        <strong>Public-school intervention program</strong> &mdash; for its 12 schools and 2,204 students: the MAP deep dive (Fall&rarr;Winter growth, NWEA's official CGI and projections, matched to Alpha IDs), TimeBack views and automated reports (Grade Climb, the fidelity view, Monday and Friday fidelity emails to every teacher, built with Mark Katigbak), and the same daily integrity screen.</li>
+    </ul>
+  </div>
+
+  <section class="glance" id="glance">
+    <div class="sec-head">
+      <div class="sec-title-row">
+        <span class="sec-num">&mdash;</span>
+        <h2>At a glance</h2>
+        <span class="sec-note">what was there in July, what I changed, what it achieved</span>
+      </div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="g-scroll">
+      <table>
+        <colgroup><col class="g1"><col class="g2"><col class="g3"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Challenges<small>As at 1 July 2026</small></th>
+            <th scope="col">Changes implemented<small>What I built or changed</small></th>
+            <th scope="col">Current impact<small>What the change produced</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="g-ws">DRI work record</span>No shared log of what a Campus DRI did for a student; requests could not be counted or timed.<button class="g-more" type="button" aria-expanded="false" aria-controls="gd1">More detail</button></td>
+            <td>Intervention log live <strong>4 Sep</strong>, retired <strong>24 Nov</strong> when the work moved onto tickets (its data is kept): every request was a typed row with an owner, a completion and, for hands-on work, minutes. I own it as a published data source, with the rules for reading it written by me.</td>
+            <td><span class="g-fig">2,846</span> requests for <strong>1,185 students</strong>, 91% completed; <span class="g-fig">212</span> hours of hands-on DRI work logged. <span class="g-pill g-good">from nothing</span></td>
+          </tr>
+          <tr class="g-detail" id="gd1" hidden><td colspan="3"><div class="g-detail-in"><h4>DRI work record</h4>
+            <p><strong>What it records.</strong> Two kinds of entry: an <em>intervention request</em>, where a Campus DRI asks another role for something (a custom plan, a placement change), and <em>manual work</em>, where the DRI did it themselves and logs the minutes. Minutes are recorded only on the second kind by design, so DRI time is sized over hands-on work and never inflated by requests someone else delivered.</p>
+            <p><strong>Volume.</strong> 1,130 entries for 561 students in September, 1,428 for 801 in October, 789 for 550 in November to the 24th.</p>
+            <p><strong>Who reads it.</strong> It is a published data source with a dictionary and a brainlift that I wrote by hand: what each intervention type signals, which ones point to a platform failure, and what good looks like. 41 API clients can read the dashboard.</p></div></td></tr>
+          <tr>
+            <td><span class="g-ws">Students unblocked by type</span>Nobody could say how many students needed a custom plan, a placement change or hole-filling &mdash; or how fast they got one.<button class="g-more" type="button" aria-expanded="false" aria-controls="gd2">More detail</button></td>
+            <td>Seventeen request types, each routed to an owner. Test-outs on their own approval flow.</td>
+            <td><strong>898</strong> students got a custom plan, <strong>244</strong> a scaffolding plan, <strong>113</strong> an app change, <strong>102</strong> a study guide, <strong>82</strong> a placement change, <strong>67</strong> hole-filling. <span class="g-fig">301</span> students' test-outs reviewed. <span class="g-pill g-good">median &lt; 1 day</span></td>
+          </tr>
+          <tr class="g-detail" id="gd2" hidden><td colspan="3"><div class="g-detail-in"><h4>Students unblocked by type</h4>
+            <p>The full table is in section 01. Fastest: XP/grade corrections (median 3 hours) and app changes (12 hours). Slowest: hole-filling (17 hours median, 2.2 days mean), because it needs a course to exist before it can be assigned.</p>
+            <p><strong>Test-outs:</strong> 498 requests for 301 students across 64 campuses, 21 Aug – 3 Dec &mdash; 415 test-outs (35 rejected), 73 placements (1 rejected), 10 end-of-course. 462 approved.</p></div></td></tr>
+          <tr>
+            <td><span class="g-ws">Tickets</span>Tickets on the Problem Investigations board had no per-person view; who owned what, and what had fallen back into the queue, was invisible.<button class="g-more" type="button" aria-expanded="false" aria-controls="gd3">More detail</button></td>
+            <td>Built the <strong>Ticket board by person</strong>: every ticket by owner, back-in-queue detection, a recommended DRI for unowned tickets, and a <strong>leaderboard ranking every Learning Analyst</strong> by tickets completed. Each gets feedback from me on their work. Closed tickets myself.</td>
+            <td>My team closed <span class="g-fig">843</span> &mdash; <strong>98% of all 862 human closes</strong>, across 56 campuses. Student problems solved in a median of <strong>1 day</strong>, 93% within a week. I closed <span class="g-fig">196</span> myself, more than anyone. <span class="g-pill g-good">98% of human closes</span></td>
+          </tr>
+          <tr class="g-detail" id="gd3" hidden><td colspan="3"><div class="g-detail-in"><h4>Tickets</h4>
+            <p><strong>What I closed, by type:</strong> 69 platform bugs, 60 student-academic, 28 configuration, 13 content, 12 questions, 9 data, 2 access, 3 other &mdash; across 40 campuses. Median 3.5 days from opened to closed; 74 of 196 the same or next day.</p>
+            <p><strong>Context.</strong> The board holds 1,536 tickets, but 97% were opened in November and December, so this is a three-week reading, not a five-month one. Rosie closes 338 automatically; of the 862 a person closed, 196 are mine. The next closer has 77.</p></div></td></tr>
+          <tr>
+            <td><span class="g-ws">Surfacing app issues</span>Tickets were fixed one student at a time; nobody turned them into the app problems behind them.<button class="g-more" type="button" aria-expanded="false" aria-controls="gd7">More detail</button></td>
+            <td><strong>Weekly Ticket Insights</strong> from the live board, and <strong>K-8 Math apps: issues by app</strong> from TimeBack data, tickets, and guide and student issues.</td>
+            <td><span class="g-fig">54</span> app issues ranked with evidence, students affected, fix and owning team, from <strong>1.59M</strong> records; the first weekly report traced ~55 students without Language work to one routing rule. <span class="g-pill g-good">cause, not symptom</span></td>
+          </tr>
+          <tr class="g-detail" id="gd7" hidden><td colspan="3"><div class="g-detail-in"><h4>Surfacing app issues</h4>
+            <p>Weekly Ticket Insights (first edition 30 Nov): 541 tickets closed and 377 students on tickets that week; the top cause was catch-up plans routed to Lalilo and Freckle, both switched off (platform issue #3957), followed by two false alarms in the learning-risk check.</p>
+            <p>K-8 Math apps (7 Dec): 11 apps and test types, 54 issues, 280 matched tickets. Fix types: content 15, app settings and XP 14, data 9, process 6, tests 4, campus 3, app bugs 2, placement 1. Details in section 03.</p></div></td></tr>
+          <tr>
+            <td><span class="g-ws">Academic integrity</span>No systematic check of whether students used AI or answer tools during tests and lessons.<button class="g-more" type="button" aria-expanded="false" aria-controls="gd4">More detail</button></td>
+            <td>A <strong>daily StudyReel screen</strong> from 2 Nov: every Alpha student (~1,425) plus 2,204 public-school students, each case checked on video, a clip for every confirmed one.</td>
+            <td>Confirmed test cheating fell from <span class="g-fig">24–25</span> a day (2–3 Nov) to <span class="g-fig">9–10</span> (17–20 Nov). <span class="g-pill g-warn">association only</span></td>
+          </tr>
+          <tr class="g-detail" id="gd4" hidden><td colspan="3"><div class="g-detail-in"><h4>Academic integrity</h4>
+            <p>19 school days screened, 1,055 cases confirmed on video. All confirmed cases peaked at 96 a day (11 Nov) and were 26 on 20 Nov. Thanksgiving week (23–26 Nov) is left out of the comparison: attendance was too low to compare.</p>
+            <p><strong>What I am not claiming.</strong> The fall coincides with cases being reported to guides every day. Nothing here separates the screen's effect from anything else that changed in those weeks, and I am not claiming the screen alone caused it.</p></div></td></tr>
+          <tr>
+            <td><span class="g-ws">Public-school intervention</span>The intervention program's 12 public schools (2,204 students) had no running view of MAP growth.<button class="g-more" type="button" aria-expanded="false" aria-controls="gd5">More detail</button></td>
+            <td><strong>TimeBack dashboard views and automated reports</strong> for the program (built with Mark Katigbak): a view per school with partner logins that see only their schools; <strong>Grade Climb</strong>, start of cycle against today by class, age grade and date; a <strong>fidelity view</strong> of students below goal two weeks running; and <strong>automated fidelity reports</strong> emailed to every teacher each Monday and Friday, by district. Plus the <strong>MAP deep dive</strong> (Fall&rarr;Winter growth, NWEA's official CGI, year projections, matched to Alpha IDs) and the daily integrity screen.</td>
+            <td>All four schools growing faster than norm: median CGI <span class="g-fig">+0.10 to +0.22</span>; 55–59% met projected growth. <span class="g-pill g-good">checked against NWEA</span></td>
+          </tr>
+          <tr class="g-detail" id="gd5" hidden><td colspan="3"><div class="g-detail-in"><h4>Public schools</h4>
+            <p>Winter MAP so far (4 Dec): Hardeeville Elem (Reading) median CGI 0.12, 56% met projected; Hardeeville Jr-Sr High (Math) 0.19, 59%; Ridgeland Elem (Reading) 0.10, 55%; Ridgeland Secondary (Reading) 0.22, 59%. Median achievement percentile rose at every school &mdash; 18th to 26th at Hardeeville Elem and Ridgeland Secondary.</p>
+            <p><strong>On the dashboard.</strong> Each district gets its own Monday and Friday email with fidelity PDFs per teacher; Grade Climb shows each public school's movement from the start of the cycle to today; the fidelity view lists the students below goal two weeks running; inactive students drop out after 10 consecutive school days. Mark Katigbak and I build these together.</p>
+            <p>Every growth figure is NWEA's own (observed ÷ projected), and matched NWEA's "met projected growth" for all 1,262 students checked. This is the schools' growth; the deep dive is how we see it, not why it happened.</p></div></td></tr>
+          <tr>
+            <td><span class="g-ws">The DRI role itself</span>No playbook, no onboarding path, and a role name that did not say what the job is.<button class="g-more" type="button" aria-expanded="false" aria-controls="gd6">More detail</button></td>
+            <td>Wrote the <strong>Campus DRI Playbook</strong>, built a 17-step <strong>onboarding track</strong>, renamed the role <strong>Learning Analyst</strong>, and wrote playbooks for tickets and the guide dashboard.</td>
+            <td>A new DRI goes from zero to operational on one track: every tool, the ticket workflow, Learning Pulse, MAP, escalation. <span class="g-pill g-none">no ramp metric yet</span></td>
+          </tr>
+          <tr class="g-detail" id="gd6" hidden><td colspan="3"><div class="g-detail-in"><h4>The DRI role itself</h4>
+            <p>The role was rebuilt around two hours a day centred on tickets and Learning Pulse. The onboarding track covers custom plans, sending work to another team, and guide support routed to the dashboard, with tech issues routed to support collab.</p>
+            <p><strong>Not measured:</strong> how fast a new Learning Analyst ramps. There is no start-date field to measure it from.</p></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>The full case, section by section</h2>
+    <p class="toc-sub">Each row above opens its own detail &mdash; use <b>More detail</b>. The sections below carry the full evidence, the limits and the plan.</p>
+    <ol>
+      <li><a href="#evidence"><span class="t-num">01</span><span class="t-title">Students unblocked, by type</span><span class="t-desc">The intervention log and test-outs, type by type, with turnaround.</span></a></li>
+      <li><a href="#tickets"><span class="t-num">02</span><span class="t-title">Tickets</span><span class="t-desc">What I closed, what the board shows, and the tool the team works from.</span></a></li>
+      <li><a href="#appissues"><span class="t-num">03</span><span class="t-title">Surfacing app issues</span><span class="t-desc">Weekly Ticket Insights and the K-8 Math apps file: 54 issues, each with its fix and owner.</span></a></li>
+      <li><a href="#built"><span class="t-num">04</span><span class="t-title">What I built</span><span class="t-desc">The instruments the function runs on, with the commit record.</span></a></li>
+      <li><a href="#notworking"><span class="t-num">05</span><span class="t-title">What has not worked</span><span class="t-desc">Two misses, with numbers.</span></a></li>
+      <li><a href="#limits"><span class="t-num">06</span><span class="t-title">What this evidence does not support</span><span class="t-desc">Four claims these numbers cannot carry.</span></a></li>
+      <li><a href="#achieved"><span class="t-num">07</span><span class="t-title">What was achieved</span><span class="t-desc">Every delivered result since 1 July, in order, with its number.</span></a></li>
+      <li><a href="#why"><span class="t-num">08</span><span class="t-title">Why I am the person to run this</span><span class="t-desc">Five attributes, each evidenced above.</span></a></li>
+    </ol>
+  </nav>
+
+  <section id="evidence">
+    <div class="sec-head">
+      <div class="sec-title-row">
+        <span class="sec-num">01</span>
+        <h2>Students unblocked, by type</h2>
+        <span class="sec-note">read 7 Dec 2026</span>
+      </div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="prose" style="margin-top:26px">
+      <p><strong>A row is a touch, not a student.</strong> One student can carry several requests, so every figure below gives both: the requests, and the distinct students they were for. "Completed" means the fix was delivered; whether it worked is section 05.</p>
+    </div>
+    <div class="table-block" style="margin:16px 0 18px">
+      <div class="table-scroll">
+        <table>
+          <caption>Campus DRI intervention requests by type &middot; 4 Sep – 24 Nov 2026 &middot; archived rows excluded</caption>
+          <thead><tr><th scope="col">Request type</th><th scope="col" class="r">Requests</th><th scope="col" class="r">Students</th><th scope="col" class="r">Completed</th><th scope="col" class="r">Median turnaround</th></tr></thead>
+          <tbody>
+            <tr><td class="focus-cell">Custom plan<small>a plan built for one student's gap</small></td><td class="r num-strong">1,729</td><td class="r num-strong">898</td><td class="r">1,589 (92%)</td><td class="r">15 h</td></tr>
+            <tr><td class="focus-cell">Scaffolding plan</td><td class="r">358</td><td class="r">244</td><td class="r">308 (86%)</td><td class="r">22 h</td></tr>
+            <tr><td class="focus-cell">Other</td><td class="r">262</td><td class="r">174</td><td class="r">241 (92%)</td><td class="r">22 h</td></tr>
+            <tr><td class="focus-cell">App add / remove</td><td class="r">135</td><td class="r">113</td><td class="r">116 (86%)</td><td class="r">12 h</td></tr>
+            <tr><td class="focus-cell">Study guide</td><td class="r">128</td><td class="r">102</td><td class="r">122 (95%)</td><td class="r">17 h</td></tr>
+            <tr><td class="focus-cell">Placement change</td><td class="r">101</td><td class="r">82</td><td class="r">92 (91%)</td><td class="r">21 h</td></tr>
+            <tr><td class="focus-cell">Assign hole-filling</td><td class="r">82</td><td class="r">67</td><td class="r">71 (87%)</td><td class="r">17 h</td></tr>
+            <tr><td class="focus-cell">XP / grade correction</td><td class="r">25</td><td class="r">19</td><td class="r">22 (88%)</td><td class="r">3 h</td></tr>
+            <tr><td class="focus-cell">Practice test</td><td class="r">24</td><td class="r">22</td><td class="r">20 (83%)</td><td class="r">16 h</td></tr>
+            <tr><td class="focus-cell">Test invalidation</td><td class="r">2</td><td class="r">2</td><td class="r">2</td><td class="r">12 h</td></tr>
+          </tbody>
+          <tfoot><tr><td class="focus-cell">All requests</td><td class="r num-strong">2,846</td><td class="r num-strong">1,185</td><td class="r">2,583 (91%)</td><td class="r">&mdash;</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="table-block" style="margin:16px 0 18px">
+      <div class="table-scroll">
+        <table>
+          <caption>Hands-on DRI work &middot; minutes logged by the DRI who did it &middot; 8 Sep – 17 Nov 2026</caption>
+          <thead><tr><th scope="col">Work</th><th scope="col" class="r">Entries</th><th scope="col" class="r">Students</th><th scope="col" class="r">Hours</th></tr></thead>
+          <tbody>
+            <tr><td class="focus-cell">Deep dive<small>a full read of one student's data</small></td><td class="r">87</td><td class="r">62</td><td class="r num-strong">103</td></tr>
+            <tr><td class="focus-cell">Test-out approval</td><td class="r">273</td><td class="r">91</td><td class="r">49</td></tr>
+            <tr><td class="focus-cell">Other</td><td class="r">127</td><td class="r">28</td><td class="r">54</td></tr>
+            <tr><td class="focus-cell">Test invalidation, guide meetings, corrections</td><td class="r">14</td><td class="r">&mdash;</td><td class="r">6</td></tr>
+          </tbody>
+          <tfoot><tr><td class="focus-cell">All hands-on work</td><td class="r num-strong">501</td><td class="r num-strong">171</td><td class="r num-strong">212</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="prose">
+      <p><strong>Test-outs run on their own flow.</strong> 498 requests for <strong>301 students</strong> across 64 campuses (21 Aug – 3 Dec): 415 test-outs, 73 placements, 10 end-of-course. <strong>462 approved (93%)</strong>, 36 rejected.</p>
+      <p><strong>My own entries.</strong> I am one of 19 DRIs filing: 255 entries for <strong>100 students</strong>, 237 completed, most of them at Alpha Miami (207). 108 are custom plans for 68 students; 47 app changes for 38.</p>
+    </div>
+    <div class="src"><b>Source</b><span>Alpha Academic Dashboard, <code>intervention_requests</code> (3,793 rows; campus_dri section, archived excluded) and <code>test_out_requests</code> (498 rows), read 7 Dec 2026 &middot; the log ran 4 Sep – 24 Nov 2026, when the Interventions tab was retired; nothing earlier exists, so July and August are not zero, they are unrecorded &middot; turnaround = completed_at − created_at.</span></div>
+  </section>
+
+  <section id="tickets">
+    <div class="sec-head">
+      <div class="sec-title-row">
+        <span class="sec-num">02</span>
+        <h2>Tickets</h2>
+        <span class="sec-note">843 closed by my team &middot; 196 by me</span>
+      </div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="table-block" style="margin:16px 0 18px">
+      <div class="table-scroll">
+        <table>
+          <caption>Tickets closed by my team (20 Campus DRIs / Learning Analysts), by type &middot; 14 Nov – 3 Dec 2026</caption>
+          <thead><tr><th scope="col">Type</th><th scope="col" class="r">Closed by the team</th><th scope="col" class="r">of which by me</th></tr></thead>
+          <tbody>
+            <tr><td class="focus-cell">Student-academic<small>a student stuck, misplaced or mis-assigned</small></td><td class="r num-strong">358</td><td class="r">60</td></tr>
+            <tr><td class="focus-cell">Configuration</td><td class="r num-strong">165</td><td class="r">28</td></tr>
+            <tr><td class="focus-cell">Platform bug</td><td class="r num-strong">143</td><td class="r">69</td></tr>
+            <tr><td class="focus-cell">Data</td><td class="r">58</td><td class="r">9</td></tr>
+            <tr><td class="focus-cell">Question</td><td class="r">50</td><td class="r">12</td></tr>
+            <tr><td class="focus-cell">Content</td><td class="r">44</td><td class="r">13</td></tr>
+            <tr><td class="focus-cell">Access &middot; other</td><td class="r">25</td><td class="r">5</td></tr>
+          </tbody>
+          <tfoot><tr><td class="focus-cell">Total &middot; 56 campuses</td><td class="r num-strong">843</td><td class="r num-strong">196</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="table-block" style="margin:16px 0 18px">
+      <div class="table-scroll">
+        <table>
+          <caption>Tickets I closed on the Problem Investigations board, by type &middot; 14 Nov – 3 Dec 2026</caption>
+          <thead><tr><th scope="col">Type</th><th scope="col" class="r">Closed by me</th></tr></thead>
+          <tbody>
+            <tr><td class="focus-cell">Platform bug</td><td class="r num-strong">69</td></tr>
+            <tr><td class="focus-cell">Student-academic</td><td class="r num-strong">60</td></tr>
+            <tr><td class="focus-cell">Configuration</td><td class="r">28</td></tr>
+            <tr><td class="focus-cell">Content</td><td class="r">13</td></tr>
+            <tr><td class="focus-cell">Question</td><td class="r">12</td></tr>
+            <tr><td class="focus-cell">Data</td><td class="r">9</td></tr>
+            <tr><td class="focus-cell">Access &middot; other</td><td class="r">5</td></tr>
+          </tbody>
+          <tfoot><tr><td class="focus-cell">Total &middot; 40 campuses</td><td class="r num-strong">196</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="prose">
+      <p><strong>Where it sits.</strong> Of the 1,536 tickets on the board, people closed 862 and Rosie closed 338 automatically. <strong>My team closed 843 of the 862</strong>; the other 19 were closed by engineers. I closed 196 myself; the next person on the team closed 77. Median 3.5 days from opened to closed, and 74 of 196 (38%) the same or next day.</p>
+      <p><strong>The board by person.</strong> I built a read-only view of the whole board by owner: what each DRI holds, what fell back into the queue when someone stopped owning it, and a recommended DRI for every unowned ticket from the student's campus and grade in TimeBack. It never writes to the board.</p>
+      <p><strong>How long a student waited.</strong> For the 358 student-academic tickets my team closed &mdash; a student stuck, misplaced or mis-assigned &mdash; the median from ticket opened to problem solved was <strong>1 day</strong>. A third were solved the same day, 64% within a day and 93% within a week. Where the ticket was owned by the Campus DRI team itself, 82% were solved within a day.</p>
+    </div>
+    <div class="table-block" style="margin:16px 0 18px">
+      <div class="table-scroll">
+        <table>
+          <caption>Time from ticket opened to student problem solved &middot; student-academic tickets closed by my team &middot; 14 Nov – 3 Dec 2026</caption>
+          <thead><tr><th scope="col">Tickets</th><th scope="col" class="r">n</th><th scope="col" class="r">Median</th><th scope="col" class="r">Same day</th><th scope="col" class="r">Within 1 day</th><th scope="col" class="r">Within 1 week</th></tr></thead>
+          <tbody>
+            <tr><td class="focus-cell">All student-academic</td><td class="r">358</td><td class="r num-strong">1 day</td><td class="r">33%</td><td class="r num-strong">64%</td><td class="r num-strong">93%</td></tr>
+            <tr><td class="focus-cell">Owned by the Campus DRI team</td><td class="r">34</td><td class="r num-strong">1 day</td><td class="r">41%</td><td class="r num-strong">82%</td><td class="r">94%</td></tr>
+            <tr><td class="focus-cell">Opened from 14 Nov<small>once the board was the route</small></td><td class="r">348</td><td class="r num-strong">1 day</td><td class="r">34%</td><td class="r">66%</td><td class="r">95%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="prose">
+      <p><strong>Every Learning Analyst is ranked.</strong> The board carries a leaderboard that ranks each Learning Analyst by tickets completed, with what they have done and what they still hold open. Each one gets feedback from me on their work, so the ranking is a way to improve, not just a score.</p>
+      <p><strong>Read it as three weeks, not five months.</strong> 97% of the board's tickets were opened in November or December, when the board became the route for this work.</p>
+    </div>
+    <div class="src"><b>Source</b><span>Ticket board by person, full board pull of 3 Dec 2026 22:08 &middot; times are calendar days from the opened date to the completed date &middot; "closed" = completedAt set, completedBy me &middot; Rosie and unnamed board closes are not counted as human closes.</span></div>
+  </section>
+
+  <section id="appissues">
+    <div class="sec-head">
+      <div class="sec-title-row">
+        <span class="sec-num">03</span>
+        <h2>Surfacing app issues</h2>
+        <span class="sec-note">from tickets, guide and student issues, and the data</span>
+      </div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="prose" style="margin-top:26px">
+      <p><strong>A ticket fixes one student; the cause is usually in an app.</strong> So I turn what the team sees &mdash; tickets, guide and student issues &mdash; and the TimeBack data behind them into a ranked list of app and platform problems, each with its evidence, the students it affects, the fix and the team that owns it.</p>
+    </div>
+    <div class="table-block" style="margin:16px 0 18px">
+      <div class="table-scroll">
+        <table>
+          <caption>The two insight products, and what they surfaced</caption>
+          <thead><tr><th scope="col">Product</th><th scope="col">What it reads</th><th scope="col" class="r">What it surfaced</th></tr></thead>
+          <tbody>
+            <tr><td class="focus-cell">Weekly Ticket Insights<small>first edition sent 30 Nov</small></td><td>The live ticket board each Monday: tickets opened and closed, students on tickets, problems by subject, the issue of the week and the top three causes, each tied to its platform issue.</td><td class="r">Week of 23&ndash;29 Nov: <strong>541 closed</strong>, 377 students &middot; top cause <strong>~55 students</strong> with no Language work</td></tr>
+            <tr><td class="focus-cell">K-8 Math apps: issues by app<small>7 Dec</small></td><td>Every K-8 Math record in TimeBack, 1 Jun &ndash; 7 Dec, across 11 apps and test types, joined to their tickets.</td><td class="r"><strong>54 issues</strong> to fix &middot; <strong>1.59M</strong> records &middot; 280 tickets matched</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="prose">
+      <p><strong>What a surfaced issue looks like.</strong> The first Weekly Ticket Insights found that when a student fails a test, TimeBack still builds the catch-up plan in Lalilo or Freckle &mdash; both switched off &mdash; so the student sits with no Language work until someone notices; some had none since 16 September. That is ~55 tickets a week from one routing rule, raised as platform issue #3957. The same week it named two false alarms in the learning-risk check (31 and 24 tickets).</p>
+      <p><strong>The Math apps file names the lesson, not the app.</strong> For example: 60% of AlphaMath fail-outs happen on a lesson's last skill and 18.5% are caused by the question cap, not wrong answers; Math Raiders paid 0 XP on 47,513 sessions near the accuracy bar; Math Quest's placement test re-launches 13.5 times per student; 254 students are stuck on a Math test with 3+ fails. Each issue is tagged by who fixes it &mdash; content (15), app settings and XP rules (14), data (9), process (6), tests (4), campus DRIs (3), app bugs (2), placement (1) &mdash; so it goes straight to the right team. Key figures were recomputed a second, independent way: 15 of 15 matched.</p>
+      <p><strong>From one campus's complaint to a system cause.</strong> The same approach sized the Freckle outage at Austin MS (30 of 71 students lost Language days) and showed that at Alpha New York 127 of 313 near-miss test fails were one question short.</p>
+    </div>
+    <div class="src"><b>Source</b><span>Weekly Ticket Insights, 30 Nov 2026 (board read 30 Nov, 5:23 CT) &middot; K-8 Math apps &ndash; issues by app, 7 Dec 2026: Alpha schools only, K-8, TimeBack 1 Jun &ndash; 7 Dec 2026 (Math tests to 4 Dec) &middot; students-affected counts overlap across issues.</span></div>
+  </section>
+
+  <section id="built">
+    <div class="sec-head">
+      <div class="sec-title-row">
+        <span class="sec-num">04</span>
+        <h2>What I built</h2>
+        <span class="sec-note">the instruments the function runs on</span>
+      </div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="table-block" style="margin:16px 0 18px">
+      <div class="table-scroll">
+        <table>
+          <caption>Commits since 1 July 2026, by repository</caption>
+          <thead><tr><th scope="col">System</th><th scope="col">What it does</th><th scope="col" class="r">My commits</th></tr></thead>
+          <tbody>
+            <tr><td class="focus-cell">TimeBack dashboard</td><td>Every campus's students, tests, XP, doom loops, Grade Climb and PDF reports; the Slack bot; read-only API keys. Top themes: access and rosters (107), Slack bot and alerts (74), reports (64), XP and goals (63), public schools (56), testing (53).</td><td class="r num-strong">635</td></tr>
+            <tr><td class="focus-cell">Learning Analyst onboarding platform</td><td>The 17-step onboarding track for Campus DRIs / Learning Analysts: every tool, the ticket workflow, Learning Pulse, MAP, escalation, with quizzes, annotated screenshots and test accounts.</td><td class="r">156</td></tr>
+            <tr><td class="focus-cell">Alpha Academic Dashboard</td><td>Himanshi Goyal is its main builder. My part: the Math tab and its API, API access labels, partner-domain sign-in, and the intervention log as a published data source that I own.</td><td class="r">88</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="prose">
+      <p><strong>Beyond code.</strong> The Campus DRI Playbook; the Learning Analyst, ticket and guide-dashboard playbooks; the daily StudyReel integrity screen for Alpha and public-school students; the public-school MAP deep dive; and the published intervention data source, with the brainlift that says what its numbers mean.</p>
+      <p><strong>Analyses on request</strong> in the last week alone: the Freckle Language outage at Austin MS (30 of 71 students lost 1–6 school days, with proposed adjusted goals for all 71); repeat test failure at Alpha New York (19 middle-schoolers, each case read as doom loop or habits); and the public-school MAP averages.</p>
+    </div>
+    <div class="src"><b>Source</b><span>git history of each repository, 1 Jul – 7 Dec 2026, my author names only &middot; commits measure activity, not value; they are here to show the work is mine, not to rank it.</span></div>
+  </section>
+
+  <section id="notworking">
+    <div class="sec-head">
+      <div class="sec-title-row">
+        <span class="sec-num">05</span>
+        <h2>What has not worked</h2>
+        <span class="sec-note">two misses</span>
+      </div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="limits">
+      <div class="limit-item">
+        <h3>Repeated test failure is still uncapped</h3>
+        <p>At Alpha New York, <strong>19 middle-schoolers failed the same test 3 or more times</strong> since 12 October, and <strong>11 still have not passed</strong>. In several cases the test fired again with no practice in between: one student sat five Math G5 tests from 18 November with no Math lesson after 16 November. The 3-attempt cap has been unenforced since at least April.</p>
+        <p><strong>The bar is part of it.</strong> At that campus, of 313 failed tests at 80% or above, <strong>127 were one question short</strong>: a 24-question Language test leaves room for two wrong answers. That is a design question for the test owners, not a student habit.</p>
+      </div>
+      <div class="limit-item">
+        <h3>An outage ran 6 school days before we saw it</h3>
+        <p>Freckle sent its last Language XP on <strong>18 November</strong>. Austin MS raised it, with parents already complaining, and I measured it on <strong>4 December</strong>: <strong>30 of 71 students</strong> lost 1–6 school days of Language, and 8 had no working Language app at all. Nothing we run alerts when an app's XP drops to zero across a campus. It should have.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="sec-head">
+      <div class="sec-title-row">
+        <span class="sec-num">06</span>
+        <h2>What this evidence does not support</h2>
+        <span class="sec-note">stated before anyone has to ask</span>
+      </div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="limits">
+      <div class="limit-item"><h3>That a completed request unblocked a student</h3><p>"Completed" means the plan, change or approval was delivered. Nothing yet checks whether the student's learning-risk category cleared afterwards.</p></div>
+      <div class="limit-item"><h3>Anything about July and August</h3><p>The intervention log starts 4 September and the ticket board's volume starts in November. The first two months of the role are unrecorded, not zero.</p></div>
+      <div class="limit-item"><h3>That the integrity screen caused the fall in cheating</h3><p>The fall came in the same weeks cases were reported to guides daily, and nothing separates the screen from other changes in those weeks. It is an association.</p></div>
+      <div class="limit-item"><h3>DRI hours beyond hands-on work</h3><p>The 212 hours are what DRIs logged against their own hands-on work. Time spent on requests someone else delivered is not recorded, by design, so the true cost of the role is higher.</p></div>
+    </div>
+  </section>
+
+  <section id="achieved">
+    <div class="sec-head">
+      <div class="sec-title-row">
+        <span class="sec-num">07</span>
+        <h2>What was achieved</h2>
+        <span class="sec-note">1 Jul – 7 Dec 2026, in order</span>
+      </div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="table-block" style="margin:16px 0 18px">
+      <div class="table-scroll">
+        <table>
+          <caption>Each line is a delivered result, with the number it rests on</caption>
+          <thead><tr><th scope="col">When</th><th scope="col">Achieved</th><th scope="col" class="r">Evidence</th></tr></thead>
+          <tbody>
+            <tr><td class="focus-cell">Jul – Aug</td><td><strong>Rebuilt the Campus DRI role</strong>: the Campus DRI Playbook and a Campus DRI onboarding track; public schools and TSA sub-schools added to the TimeBack roster.</td><td class="r">TimeBack: 366 commits Jul–Aug</td></tr>
+            <tr><td class="focus-cell">from 21 Aug</td><td><strong>Test-out requests on one approval flow</strong>, campus to subject DRI.</td><td class="r num-strong">498 requests &middot; 301 students &middot; 93% approved</td></tr>
+            <tr><td class="focus-cell">4 Sep – 24 Nov</td><td><strong>Every DRI intervention logged</strong>: typed, owned, completed, and timed where the DRI did the work.</td><td class="r num-strong">2,846 requests &middot; 1,185 students &middot; 91% completed</td></tr>
+            <tr><td class="focus-cell">Sep – Nov</td><td><strong>Custom plans delivered at scale</strong>, the most-requested fix.</td><td class="r num-strong">898 students &middot; median 15 h</td></tr>
+            <tr><td class="focus-cell">Sep – Nov</td><td><strong>Hands-on DRI work sized</strong> for the first time: deep dives, test-out approvals, invalidations.</td><td class="r">212 hours logged &middot; 171 students</td></tr>
+            <tr><td class="focus-cell">from 2 Nov</td><td><strong>Daily academic-integrity screen</strong> across every Alpha campus, then the public schools, each case checked on video.</td><td class="r num-strong">~1,425 + 2,204 students &middot; 1,055 cases confirmed</td></tr>
+            <tr><td class="focus-cell">2 → 20 Nov</td><td><strong>Confirmed test cheating fell</strong> while cases were reported to guides daily.</td><td class="r">24–25 a day &rarr; 9–10 a day</td></tr>
+            <tr><td class="focus-cell">24 Nov</td><td><strong>Interventions tab retired</strong>: DRI work moved onto the Problem Investigations board; the log's data is kept.</td><td class="r">2,846 requests preserved</td></tr>
+            <tr><td class="focus-cell">14 Nov – 3 Dec</td><td><strong>Tickets closed by my team</strong> of 20 Campus DRIs / Learning Analysts; 196 of them by me, the most of anyone.</td><td class="r num-strong">843 &middot; 98% of 862 human closes</td></tr>
+            <tr><td class="focus-cell">Nov</td><td><strong>Ticket board by person</strong>: every ticket by owner, back-in-queue detection, a recommended DRI for unowned tickets, and a <strong>leaderboard ranking every Learning Analyst</strong>, with feedback from me on their work.</td><td class="r">1,536 tickets &middot; 20 ranked</td></tr>
+            <tr><td class="focus-cell">Nov</td><td><strong>Grade Climb for every public school</strong> and read-only API keys on the TimeBack dashboard; Alpha rosters limited to students active in the last two weeks.</td><td class="r">TimeBack dashboard</td></tr>
+            <tr><td class="focus-cell">Nov</td><td><strong>Math tab and API</strong> on the Academic Dashboard, and sign-in for partner domains.</td><td class="r">Academic Dashboard</td></tr>
+            <tr><td class="focus-cell">Nov – Dec</td><td><strong>Role renamed Learning Analyst</strong>, the 17-step onboarding track rebuilt around tickets and Learning Pulse, and three playbooks (Learning Analyst, tickets, guide dashboard).</td><td class="r">17 steps &middot; 3 playbooks</td></tr>
+            <tr><td class="focus-cell">30 Nov</td><td><strong>First Weekly Ticket Insights</strong>: the week's tickets turned into the top system causes, each tied to its platform issue.</td><td class="r num-strong">541 closed &middot; ~55 students traced to one rule</td></tr>
+            <tr><td class="focus-cell">7 Dec</td><td><strong>K-8 Math apps: issues by app</strong>: every K-8 Math record joined to tickets, each issue with its fix and owning team.</td><td class="r num-strong">54 issues &middot; 1.59M records</td></tr>
+            <tr><td class="focus-cell">Dec</td><td><strong>Public-school intervention: MAP deep dive</strong> for the program's 12 schools, with NWEA's official growth, matched to Alpha IDs.</td><td class="r num-strong">median CGI +0.10 to +0.22 &middot; 1,262 checked</td></tr>
+            <tr><td class="focus-cell">Dec</td><td><strong>Two system failures found and sized</strong>: the Freckle outage at Austin MS, and repeat test failure at Alpha New York.</td><td class="r">30 of 71 &middot; 19 students</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="sec-head">
+      <div class="sec-title-row">
+        <span class="sec-num">08</span>
+        <h2>Why I am the person to run this</h2>
+        <span class="sec-note">five attributes, each evidenced above</span>
+      </div>
+      <div class="sec-rule"></div>
+    </div>
+    <ol class="asks">
+      <li><h3>I run a team that delivers, and I carry the work too</h3><p>My team closed 843 tickets in 20 days, 98% of every human close on the board. I closed 196 of them &mdash; the most of anyone &mdash; and filed 255 log entries for 100 students of my own while running it. Every Learning Analyst is ranked on the leaderboard and gets feedback from me, so the team improves rather than just reports.</p></li>
+      <li><h3>I build the instruments</h3><p>The ticket board by person, the integrity screen and the MAP deep dive are mine; the intervention data source is mine to own; the TimeBack dashboard I build with Mark Katigbak. The function can be measured because I made it measurable.</p></li>
+      <li><h3>I measure honestly</h3><p>This report leads with what a completed request does not prove, and names a missed outage and an unenforced cap as misses.</p></li>
+      <li><h3>I find the system failure behind the student</h3><p>127 one-question-short fails, a Math gate firing with no practice, an app that stopped sending XP: each was a student-level complaint that turned out to be a platform rule.</p></li>
+      <li><h3>I make the role teachable</h3><p>A playbook, a 17-step onboarding track and a name that says what the job is, so the function grows past me.</p></li>
+    </ol>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.g-more');
+    if (!btn) return;
+    var row = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!row) return;
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    btn.textContent = open ? 'More detail' : 'Hide detail';
+    row.hidden = open;
+  });
+}());
+</script>
+
+</html>
